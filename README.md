@@ -4,6 +4,14 @@ CIT 140 coursework portfolio. Weekly investigation folders, evidence, notes, and
 
 This repository contains my CIT 140 portfolio. Each week has its own case folder holding evidence, working notes, and the artifact submitted for that investigation.
 
+## Week 9 Proposed Archive Service Design
+
+A proposal for the Clockwork Archive of Orison Keep, not a deployed system. It uses Approach A (improve the existing register and paper handoff), shown as a future-process model with walkthroughs of N01 and E01 and traceability to AR-01 through AR-06.
+
+- Client design PDF: [Week09/Artifact/Le_Matthew_CIT140_Week09_Design.pdf](Week09/Artifact/Le_Matthew_CIT140_Week09_Design.pdf)
+- Editable source (diagrams.net): [Week09/Artifact/Le_Matthew_CIT140_Week09_Design.drawio](Week09/Artifact/Le_Matthew_CIT140_Week09_Design.drawio)
+- Mission Receipt: [Week09/Receipt/Week09_Mission_Receipt.pdf](Week09/Receipt/Week09_Mission_Receipt.pdf)
+
 ## Week 8 Portfolio Review packet
 
 The client review packet explains the Weeks 1 to 7 work, responds to client brief W08-B01, and lists every original file below.
