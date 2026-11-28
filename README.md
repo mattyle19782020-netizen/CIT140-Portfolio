@@ -27,7 +27,7 @@ Two separate fictional cases are covered. Each week's complete original stays in
 | Week | Case | Artifact | Original files |
 |---|---|---|---|
 | 1 | Meridian Forge | Problem Brief | [Problem Brief PDF](Week01_Something_Isnt_Adding_Up/artifact/Le_Matthew_CIT140_Week01_Problem_Brief.pdf) · [Evidence packet](Week01_Something_Isnt_Adding_Up/evidence/CIT140-Week01-Meridian-Forge-Evidence-Packet.docx) |
-| 2 | Meridian Forge | Business Case Recommendation | [Business Case PDF](Week02_Is_This_Project_Worth_Doing/artifact/Le_Matthew_CIT140_Week02_Business_Case.pdf) · [JSON source](Week02_Is_This_Project_Worth_Doing/artifact/CIT140-Week02-Business-Case-r020.json) · [Repository check](Week02_Is_This_Project_Worth_Doing/artifact/Week02_Repository_Check.png) · [Decision packet](Week02_Is_This_Project_Worth_Doing/evidence/CIT140-W02-Decision-Packet.pdf) |
+| 2 | Meridian Forge | Business Case Recommendation | [Business Case PDF](Week02_Is_This_Project_Worth_Doing/artifact/Le_Matthew_CIT140_Week02_Business_Case.pdf) · [JSON source (rev 21)](Week02_Is_This_Project_Worth_Doing/artifact/CIT140-Week02-Business-Case-r021.json) · [JSON as submitted (rev 20)](Week02_Is_This_Project_Worth_Doing/artifact/CIT140-Week02-Business-Case-r020.json) · [Repository check](Week02_Is_This_Project_Worth_Doing/artifact/Week02_Repository_Check.png) · [Decision packet](Week02_Is_This_Project_Worth_Doing/evidence/CIT140-W02-Decision-Packet.pdf) |
 | 3 | Meridian Forge | Stakeholder Map | [Stakeholder Map PDF](Week03_Who_Has_A_Stake/artifact/Le_Matthew_CIT140_Week03_Stakeholder_Map.pdf) · [Book Form PDF](Week03_Who_Has_A_Stake/artifact/Le_Matthew_CIT140_Week03_Book_Form.pdf) |
 | 4 | Cedar Junction | Validated Requirements Set | [Requirements PDF](Week04/CIT140-Week04-Validated-Requirements.pdf) |
 | 5 | Cedar Junction | As-Is Process Model | [Model PDF](Week05/Artifact/Le_Matthew_CIT140_Week05_As_Is_Process_Model.pdf) · [Editable .drawio](Week05/Artifact/Le_Matthew_CIT140_Week05_As_Is_Process_Model.drawio) · [Discord evidence](Week05/Evidence/Week05_Discord_Post.png) · [Receipt](Week05/Receipt/Week05_Mission_Receipt.pdf) |
@@ -36,7 +36,7 @@ Two separate fictional cases are covered. Each week's complete original stays in
 
 ## Known gaps
 
-- Week 2: two fields in the submitted Business Case end mid-sentence. The original is left unaltered.
+- Week 2: two fields in the submitted Business Case (Revision 20) ended mid-sentence. After instructor feedback, Revision 21 completes them; the PDF now shows Revision 21, and the Revision 20 JSON is kept for reference.
 - Week 3: the Stakeholder Map refers to the book evidence as a .jpg; the file in the repository is a PDF.
 - Week 4: the requirements PDF sits directly in the Week04 folder under its original name.
 - Week 7: the workbook was updated in Week 8 so its Report wording matches the exported PDF.
