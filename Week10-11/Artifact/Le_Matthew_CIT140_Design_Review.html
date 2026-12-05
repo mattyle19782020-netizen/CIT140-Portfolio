@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CIT140 editable design review packet · Le, Matthew</title>
+<style>
+  @page { size: Letter; margin: 0.6in; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 11pt; line-height: 1.4; color: #111; max-width: 8in; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 20pt; color: #1F3864; margin: 4px 0 2px; }
+  h2 { font-size: 14pt; color: #fff; background: #1F3864; padding: 6px 10px; margin: 26px 0 10px; break-after: avoid; }
+  h3 { font-size: 12pt; color: #1F3864; border-bottom: 2px solid #1F3864; padding-bottom: 2px; margin: 18px 0 6px; break-after: avoid; }
+  .kicker { font-size: 10pt; color: #555; text-transform: uppercase; letter-spacing: .05em; }
+  table { width: 100%; border-collapse: collapse; margin: 4px 0 10px; break-inside: avoid; }
+  th, td { border: 1px solid #999; padding: 5px 7px; vertical-align: top; text-align: left; }
+  th { background: #E8EDF5; width: 30%; font-weight: 600; }
+  table.grid th { width: auto; }
+  .card { break-inside: avoid; }
+  .note { font-size: 10pt; color: #444; font-style: italic; }
+  code { font-family: Consolas, monospace; font-size: 10pt; }
+  blockquote { margin: 4px 0; padding: 4px 10px; border-left: 4px solid #999; background: #f6f6f6; }
+  .after { border-left-color: #C00000; background: #FFF2F2; }
+  ol { margin: 0; padding-left: 20px; }
+</style>
+</head>
+<body>
+<main contenteditable="true">
+
+<div class="kicker">CIT140 editable design review packet</div>
+<h1>Safeguards &amp; Acceptance Testing</h1>
+<div class="kicker">Orison Keep archive · Client: Iona Venn, service lead · Topics 10-11</div>
+
+<h3>Review basis · A-R4 / B-R1</h3>
+<table>
+<tr><th>Your name and date:</th><td>Matthew Le · 5 December 2026</td></tr>
+<tr><th>Exact Week09 file/commit or saved version:</th><td><code>Week09/Artifact/Le_Matthew_CIT140_Week09_Design.drawio</code> (and its PDF), last changed in commit <code>64a9316</code> "Week 9: clarify that Approach A still needs Archive Council approval". The Week 9 files were not edited.</td></tr>
+<tr><th>Approach and scope:</th><td>Approach A: improve the existing register and paper handoff. Same scope as Week 9: from the moment a requester hands a slip to the desk until the correct keeper acknowledges it, or it is returned for clarification. Same requirements AR-01 to AR-06 and examples N01 and E01.</td></tr>
+<tr><th>Reviewed version / design-review level:</th><td>Marked copy <code>Week10-11/Artifact/Le_Matthew_CIT140_Week10_Design.drawio</code>, page 02 Design. v1 = marked with K-01 to K-04 (5 Dec 2026). v2 = after two fixes found in review (5 Dec 2026). All results are at design-review level: they show what the design documents, not live behavior.</td></tr>
+<tr><th>Observable acceptance conditions:</th><td>Each test AT-01 to AT-06 states something a reviewer can see on the design, for example "T-14 does not appear on the routing part the runner carries" or "Q-242 has no path to READY FOR DISPATCH while either issue is open."</td></tr>
+</table>
+<p class="note">Analyst recommends; Iona reviews; Archive Council authorizes change.</p>
+
+<h2>PART A / RISKS &amp; SAFEGUARDS / 83 POINTS</h2>
+<p><b>Priority order (highest first):</b> RG-02 (High/High), RG-03 (Medium/High), RG-01 (Medium/Medium), RG-04 (Low/High). Ratings are my explained judgments on a Low/Medium/High scale, not measured failure rates; no baseline data was supplied. Across the four safeguards: prevention (K-01, K-02), detection (K-03) and recovery (K-04).</p>
+
+<div class="card">
+<h3>RG-01 / K-01 · Routing / data</h3>
+<table>
+<tr><th>Cause → possible failure → affected people:</th><td>A reference or destination is copied wrong at the desk (for example, two digits swapped), or the directory entry is out of date, and the checklist still passes it → the runner delivers to the wrong keeper, who sends it back, and the request is delayed → requester (waits), runner (extra trip), wrong keeper (handles a request not meant for them), desk clerk (re-routes it).</td></tr>
+<tr><th>Source / AR requirement / exact design location:</th><td>AR-01 (ID and required fields), AR-02 (checks before dispatch); Week 9 page 07 assumption that the directory is current. Page 02 Design: Step 1, Step 2 desk checklist, decision "All checks pass?"; label K-01.</td></tr>
+<tr><th>Likelihood and reason / impact and reason / priority:</th><td><b>Likelihood: Medium.</b> The checklist catches blanks and unknown references, but a busy clerk copying handwritten slips can still make a copy error that looks valid, and the check trusts the directory. <b>Impact: Medium.</b> The request is delayed and redirected and internal staff see a request not meant for them, but nothing is lost and it keeps its ID and history. <b>Priority: 3 of 4.</b></td></tr>
+<tr><th>Safeguard type (prevent/detect/recover), owner, trigger/action and evidence:</th><td><b>Prevent.</b> Owner: desk clerk (Iona keeps the directory current). Trigger: every request, before READY FOR DISPATCH. Action: the clerk reads the reference and destination back against the original slip and the directory and initials the checklist; a mismatch goes to Step 3, AWAITING CLARIFICATION. Evidence: clerk's initials on the checklist and the READY FOR DISPATCH row in the Status Log with who and when.</td></tr>
+<tr><th>Remaining risk and next check:</th><td>A stale directory entry would still pass both checks. Next check: run a request to a destination that is not accepting, and a keeper-rejection case such as CK-087 sent to East Records, during a trial.</td></tr>
+<tr><th>Design change or justified retained control / linked AT test:</th><td>Changed: K-01 line added to Step 2 after review RV-01 found it only in the legend (Change 1). Linked tests: AT-01, AT-02.</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h3>RG-02 / K-02 · Contact privacy</h3>
+<table>
+<tr><th>Cause → possible failure → affected people:</th><td>The full slip with contact details travels with the runner, or runners and keepers can open the full register → a runner, keeper or someone who finds a dropped slip sees the requester's mailbox or contact details → the requester (privacy exposed), and Iona and the archive (trust and responsibility).</td></tr>
+<tr><th>Source / AR requirement / exact design location:</th><td>AR-05 (who sees what); Week 9 page 07 assumption that the spreadsheet can limit the contact column. Page 02 Design: Step 5 two-part runner slip, Who Sees What table, Register Record box; label K-02.</td></tr>
+<tr><th>Likelihood and reason / impact and reason / priority:</th><td><b>Likelihood: High.</b> Today the whole slip goes with the runner on every delivery, and the register's sharing settings have not been confirmed. <b>Impact: High.</b> Contact details cannot be taken back once seen, and a leak damages the requester's trust. <b>Priority: 1 of 4.</b></td></tr>
+<tr><th>Safeguard type (prevent/detect/recover), owner, trigger/action and evidence:</th><td><b>Prevent.</b> Owner: desk clerk (hands over only the routing part); Iona / service team (register sharing). Trigger: every dispatch at Step 5. Action: the runner gets only the routing part (ID, reference, destination); the summary is sealed for the keeper; contact stays in the register, where only desk staff can open the contact column. A full slip found outside the desk is logged and reported to Iona. Evidence: the N01 routing part shows no T-14; a screenshot of the register's sharing settings.</td></tr>
+<tr><th>Remaining risk and next check:</th><td>The register permission is still unconfirmed, so until it is checked, privacy depends only on the paper slip. Next check: AT-04 part 2 on a copy of the register (owner: service team).</td></tr>
+<tr><th>Design change or justified retained control / linked AT test:</th><td>Retained control: the two-part slip from Week 9 already prevents contact from travelling; the K-02 label marks it for review. Linked test: AT-04.</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h3>RG-03 / K-03 · Handoff / history</h3>
+<table>
+<tr><th>Cause → possible failure → affected people:</th><td>The keeper forgets to sign the stub, the runner loses it on the way back, or someone edits a Status Log row → a request stays IN DELIVERY with no proof it arrived and nobody notices → the requester (request falls through the cracks), desk clerk (cannot answer status questions), runner and keeper (no record of who had it last).</td></tr>
+<tr><th>Source / AR requirement / exact design location:</th><td>AR-03 (proof of receipt), AR-04 (fixed status words, who/when log); Week 9 page 07 assumption that logs stay append-only. Page 02 Design: Steps 6 to 9 and the Status Words box; label K-03 beside Step 7.</td></tr>
+<tr><th>Likelihood and reason / impact and reason / priority:</th><td><b>Likelihood: Medium.</b> Paper stubs move by hand between people, and a missing signature is easy to miss on a busy day. <b>Impact: High.</b> Without the stub there is no proof of delivery, which is the main problem AR-03 fixes, and the request can be lost. <b>Priority: 2 of 4.</b></td></tr>
+<tr><th>Safeguard type (prevent/detect/recover), owner, trigger/action and evidence:</th><td><b>Detect.</b> Owner: closing desk clerk (Iona reviews repeat cases). Trigger: daily at close of desk. Action: list every request still IN DELIVERY with no stub filed and follow up with the runner and keeper the same day. Evidence: a dated END-OF-DAY CHECK row in the Status Log and a follow-up row for each request chased.</td></tr>
+<tr><th>Remaining risk and next check:</th><td>The Status Log is append-only by staff rule, not enforced by the spreadsheet. Next check: review a sample of logs for edited or missing rows and consider a protected tab.</td></tr>
+<tr><th>Design change or justified retained control / linked AT test:</th><td>Changed: K-03 line added to the Status Words box after review RV-04 found there was nowhere to record the check (Change 2). Linked test: AT-05.</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h3>RG-04 / K-04 · Continuity / recovery</h3>
+<table>
+<tr><th>Cause → possible failure → affected people:</th><td>The shared spreadsheet is deleted, corrupted or unavailable → the desk loses the status and history of every open request at once and cannot dispatch or answer status questions → every requester with an open request, desk clerk, runners, keepers and Iona.</td></tr>
+<tr><th>Source / AR requirement / exact design location:</th><td>AR-01 and AR-04 (the register holds every ID, status and history). Page 02 Design: Register Record box (Main tab, Status Log, Clarification History); label K-04.</td></tr>
+<tr><th>Likelihood and reason / impact and reason / priority:</th><td><b>Likelihood: Low.</b> Spreadsheet outages and accidental deletion are uncommon. <b>Impact: High.</b> The Week 9 design had no backup; the paper slips exist but nothing ties them together, so every status would have to be rebuilt by hand. <b>Priority: 4 of 4.</b></td></tr>
+<tr><th>Safeguard type (prevent/detect/recover), owner, trigger/action and evidence:</th><td><b>Recover.</b> Owner: Iona / service team (backup); closing desk clerk (printout). Trigger: daily at close; the fallback starts when the register cannot be opened. Action: save a daily backup copy and print the list of open requests; if the register is down, the desk works on paper from the printout and enters changes, with who and when, once it is back. Evidence: a dated backup file and that day's printed list.</td></tr>
+<tr><th>Remaining risk and next check:</th><td>Restoring from the backup has never been tried. Next check: AT-06 test restore on a copy of the register (owner: service team).</td></tr>
+<tr><th>Design change or justified retained control / linked AT test:</th><td>New control added in the marked design (K-04 label and legend). Linked test: AT-06.</td></tr>
+</table>
+</div>
+
+<h3>Marked design or linked text addendum · A-R4</h3>
+<p>Marked design: <code>Week10-11/Artifact/Le_Matthew_CIT140_Week10_Design.drawio</code> (PDF export beside it: <code>Le_Matthew_CIT140_Week10_Design.pdf</code>), page 02 Design. Red labels show each safeguard location; a red legend box at the bottom explains all four.</p>
+<table class="grid">
+<tr><th>Label</th><th>Where on page 02</th><th>Card</th><th>Tests</th></tr>
+<tr><td>K-01</td><td>Top right of Step 2 desk checklist, before the decision "All checks pass?"</td><td>RG-01</td><td>AT-01, AT-02</td></tr>
+<tr><td>K-02</td><td>Top right of Step 5, the two-part runner slip</td><td>RG-02</td><td>AT-04</td></tr>
+<tr><td>K-03</td><td>Beside Step 7, keeper signs the stub; check text in the Status Words box</td><td>RG-03</td><td>AT-05</td></tr>
+<tr><td>K-04</td><td>Top right of the Register Record box</td><td>RG-04</td><td>AT-06</td></tr>
+</table>
+
+<h2>PART B / ACCEPTANCE TESTS &amp; REVIEW / 83 POINTS</h2>
+<p>Test data from Week 9: <b>N01</b> = Q-241, Tessa Rowe, mailbox T-14, CK-042, East Records. <b>E01</b> = Q-242, Daro Lin, mailbox D-08, CK-099, destination blank; supplied correction CK-042, East Records. Coverage: all of AR-01 to AR-06 and K-01 to K-04.</p>
+
+<div class="card">
+<h3>AT-01 · Repeatable test · B-R2</h3>
+<table>
+<tr><th>Title / linked AR and K IDs:</th><td>N01 complete request reaches the keeper with proof · AR-01, AR-02, AR-03, AR-04, K-01</td></tr>
+<tr><th>Reviewed version / starting state / exact input data:</th><td>v2, page 02 Design. N01 slip with all five fields; directory lists CK-042 under East Records; East Records is accepting.</td></tr>
+<tr><th>Numbered actions:</th><td><ol><li>Follow START to Step 1; note the ID and fields copied.</li><li>Follow Step 2; check all five fields and the directory check.</li><li>Find the K-01 read-back and initials before READY FOR DISPATCH.</li><li>Follow Steps 5 to 9 to END.</li><li>List every status recorded.</li></ol></td></tr>
+<tr><th>Expected result:</th><td>Q-241 assigned; checklist passes; K-01 initials before READY FOR DISPATCH; stub signed, returned and filed under Q-241; Status Log shows RECEIVED, READY FOR DISPATCH, IN DELIVERY, RECEIVED BY KEEPER, each with who and when.</td></tr>
+<tr><th>Pass/fail condition:</th><td>Pass if every item can be pointed to on page 02. Fail if any status lacks who/when or READY FOR DISPATCH can be reached without the K-01 check.</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h3>AT-02 · Repeatable test · B-R2</h3>
+<table>
+<tr><th>Title / linked AR and K IDs:</th><td>E01 cannot be dispatched before correction · AR-02, AR-04, AR-06, K-01</td></tr>
+<tr><th>Reviewed version / starting state / exact input data:</th><td>v2, page 02 Design. E01 slip: Daro Lin, D-08, CK-099, destination blank. CK-099 is not in the directory.</td></tr>
+<tr><th>Numbered actions:</th><td><ol><li>Follow Step 1; check whether the blank destination is kept blank or guessed.</li><li>Follow Step 2; count the issues recorded.</li><li>Follow the No path from "All checks pass?".</li><li>Read the written next action to D-08.</li><li>View page 02 in black and white and read the route and status words.</li></ol></td></tr>
+<tr><th>Expected result:</th><td>Destination stays blank; 2 issues recorded at once; status AWAITING CLARIFICATION; no runner slip; message to D-08 names both problems in plain words; route and status readable without color.</td></tr>
+<tr><th>Pass/fail condition:</th><td>Pass if Q-242 has no path to READY FOR DISPATCH while either issue is open and the page reads in black and white. Fail if any path reaches a runner or only one issue is reported.</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h3>AT-03 · Repeatable test · B-R2</h3>
+<table>
+<tr><th>Title / linked AR and K IDs:</th><td>E01 after correction keeps its ID and history · AR-01, AR-04, AR-05</td></tr>
+<tr><th>Reviewed version / starting state / exact input data:</th><td>v2, continuing from AT-02. Supplied correction in writing: reference CK-042, destination East Records.</td></tr>
+<tr><th>Numbered actions:</th><td><ol><li>Follow Step 4; read the new Clarification History entry.</li><li>Check entry 1 (CK-099, blank destination) is unchanged.</li><li>Follow the return to Step 2, then Step 5.</li><li>Read the routing part of the runner slip.</li></ol></td></tr>
+<tr><th>Expected result:</th><td>ID stays Q-242; entry 2 shows CK-099 to CK-042 and blank to East Records with source, who and when; entry 1 still present; READY FOR DISPATCH; routing part shows Q-242, CK-042, East Records and not D-08.</td></tr>
+<tr><th>Pass/fail condition:</th><td>Pass if both the original and corrected values can be found and the ID never changes. Fail if the correction overwrites the original, a new ID is issued, or D-08 is on the routing part.</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h3>AT-04 · Repeatable test · B-R2</h3>
+<table>
+<tr><th>Title / linked AR and K IDs:</th><td>Runner never sees requester contact · AR-05, K-02</td></tr>
+<tr><th>Reviewed version / starting state / exact input data:</th><td>v2, N01 at Step 5. Two-part runner slip, Who Sees What table, register sharing settings on a copy of the register.</td></tr>
+<tr><th>Numbered actions:</th><td><ol><li>At K-02, list every field on the routing part the runner carries.</li><li>Compare with the Who Sees What table.</li><li>Check who can open the register's contact column.</li></ol></td></tr>
+<tr><th>Expected result:</th><td>Routing part shows only Q-241, CK-042, East Records; summary sealed for the keeper; T-14 on nothing the runner carries; only desk staff can open the contact column.</td></tr>
+<tr><th>Pass/fail condition:</th><td>Pass if T-14 is not on the routing part. Fail if any contact detail travels with the runner. Action 3 is <b>Not runnable yet</b> (needs the real sharing settings).</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h3>AT-05 · Repeatable test · B-R2</h3>
+<table>
+<tr><th>Title / linked AR and K IDs:</th><td>A missing stub is caught the same day · AR-03, AR-04, K-03</td></tr>
+<tr><th>Reviewed version / starting state / exact input data:</th><td>v2. Test request Q-243 set to IN DELIVERY with no signed stub filed by close of desk.</td></tr>
+<tr><th>Numbered actions:</th><td><ol><li>At K-03, run the end-of-day check: list IN DELIVERY requests with no stub filed.</li><li>Record what the clerk does with each request found.</li><li>Read that day's Status Log.</li></ol></td></tr>
+<tr><th>Expected result:</th><td>Q-243 is on the list; the clerk follows up with the runner and keeper the same day; the Status Log shows a dated END-OF-DAY CHECK row and a follow-up row for Q-243 with who and when.</td></tr>
+<tr><th>Pass/fail condition:</th><td>Pass if the design shows where the check happens, who does it and where it is logged. Fail if an IN DELIVERY request with no stub could stay open with nobody assigned to notice.</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h3>AT-06 · Repeatable test · B-R2</h3>
+<table>
+<tr><th>Title / linked AR and K IDs:</th><td>Desk keeps working when the register is unavailable · AR-01, AR-04, K-04</td></tr>
+<tr><th>Reviewed version / starting state / exact input data:</th><td>v2. The register cannot be opened at the start of a shift; yesterday's backup copy and printed open-request list exist.</td></tr>
+<tr><th>Numbered actions:</th><td><ol><li>At K-04, find the printed open-request list.</li><li>Look up Q-242's last status by request ID.</li><li>Record a status change on paper, then enter it in the register when it is back.</li></ol></td></tr>
+<tr><th>Expected result:</th><td>Q-242 and its last status are found by ID on the printout; the paper change is entered later with who and when; nothing is lost.</td></tr>
+<tr><th>Pass/fail condition:</th><td>Pass at design-review level if the design names the backup, printout, owner and fallback steps. A restore from backup is <b>Not runnable yet</b> (needs a test restore on a copy).</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h3>Review 1 · N01 — normal request · B-R3</h3>
+<table>
+<tr><th>AT test ID / version reviewed / actions followed:</th><td>AT-01 · v1, repeated on v2 · actions 1 to 5.</td></tr>
+<tr><th>Actual observation (separate from expected):</th><td>v1: Q-241, the checklist, four statuses with who/when and the stub filed at Step 9 are all shown. The K-01 read-back appears only in the red legend; Step 2 does not tell the clerk to do it. v2: Step 2 ends with "K-01: read back reference and destination; clerk initials it," before the decision.</td></tr>
+<tr><th>Evidence file/page/step/screen:</th><td>Le_Matthew_CIT140_Week10_Design.drawio, page 02: Step 2, K-01 label, Status Words box, Step 9. Week 9 PDF page 05 (N01 data).</td></tr>
+<tr><th>Result and review level:</th><td>v1: Gap found. v2: Pass at design-review level.</td></tr>
+<tr><th>Gap, revision/retest or supported no-change:</th><td>Gap: safeguard not in the working step. Revision: Change 1. Retest on v2: passes.</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h3>Review 2 · E01 — before correction · B-R3</h3>
+<table>
+<tr><th>AT test ID / version reviewed / actions followed:</th><td>AT-02 · v2 · actions 1 to 5.</td></tr>
+<tr><th>Actual observation (separate from expected):</th><td>Step 1 copies fields as written. Step 2 says to write down every issue. The No path goes to Step 3, AWAITING CLARIFICATION, with no arrow to a runner. The D-08 message names both problems. Status words are in capitals and every K label has text, so nothing depends on color.</td></tr>
+<tr><th>Evidence file/page/step/screen:</th><td>Le_Matthew_CIT140_Week10_Design.drawio, page 02: Steps 1 to 3 and the decision. Week 9 PDF page 06, rows 1 to 5.</td></tr>
+<tr><th>Result and review level:</th><td>Pass at design-review level.</td></tr>
+<tr><th>Gap, revision/retest or supported no-change:</th><td>No change. The checklist and hold already stop E01.</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h3>Review 3 · E01 — after supplied correction · B-R3</h3>
+<table>
+<tr><th>AT test ID / version reviewed / actions followed:</th><td>AT-03 · v2 · actions 1 to 4.</td></tr>
+<tr><th>Actual observation (separate from expected):</th><td>Step 4 adds the correction as a new history entry with old value, new value, source, who and when; the Register Record box lists those columns. The arrow returns to Step 2 with the same request. Step 5 states contact stays at the desk. Week 9 page 06 shows Q-242 kept, entry 1 unchanged, D-08 at the desk.</td></tr>
+<tr><th>Evidence file/page/step/screen:</th><td>Le_Matthew_CIT140_Week10_Design.drawio, page 02: Step 4, Step 5, Register Record box. Week 9 PDF page 06, rows 6 to 9.</td></tr>
+<tr><th>Result and review level:</th><td>Pass at design-review level.</td></tr>
+<tr><th>Gap, revision/retest or supported no-change:</th><td>No change. The append-only history from the Week 9 revision already keeps the original values.</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h3>Review 4 · Your selected safeguard · B-R3</h3>
+<table>
+<tr><th>AT test ID / version reviewed / actions followed:</th><td>AT-05 (K-03, missing stub) · v1, repeated on v2 · actions 1 to 3.</td></tr>
+<tr><th>Actual observation (separate from expected):</th><td>v1: the K-03 label and legend describe the end-of-day check, but the Status Words box says the Status Log only records status changes, so there was nowhere to record that the check ran or what was followed up. v2: the Status Words box now adds an END-OF-DAY CHECK row and a logged follow-up for each IN DELIVERY request with no stub.</td></tr>
+<tr><th>Evidence file/page/step/screen:</th><td>Le_Matthew_CIT140_Week10_Design.drawio, page 02: Status Words box, K-03 label beside Step 7.</td></tr>
+<tr><th>Result and review level:</th><td>v1: Gap found. v2: Pass at design-review level. Whether staff run it every day: Not run (needs a live trial).</td></tr>
+<tr><th>Gap, revision/retest or supported no-change:</th><td>Gap: no evidence record for the check. Revision: Change 2. Retest on v2: passes.</td></tr>
+</table>
+</div>
+
+<h3>One change or retained control · B-R4</h3>
+<table>
+<tr><th>Design location / linked RG, K and AT IDs:</th><td><b>Change 1:</b> page 02, Step 2 desk checklist · RG-01, K-01, AT-01. <b>Change 2:</b> page 02, Status Words box · RG-03, K-03, AT-05.</td></tr>
+<tr><th>Before and after excerpt, or the existing effective control:</th><td>
+<b>Change 1</b>
+<blockquote>Before: "2. Desk checklist. All 5 fields filled? Reference in directory? Destination matches the directory and is accepting? Write down every issue found."</blockquote>
+<blockquote class="after">After: same text, plus "K-01: read back reference and destination; clerk initials it."</blockquote>
+<b>Change 2</b>
+<blockquote>Before: "Every change adds a row to the Status Log tab: request ID, new status, changed by, date and time."</blockquote>
+<blockquote class="after">After: same text, plus "K-03: at close, each IN DELIVERY with no stub filed gets an END-OF-DAY CHECK row and a logged follow-up."</blockquote>
+</td></tr>
+<tr><th>Why changed or retained / repeated check and observed result:</th><td>Change 1: the safeguard lived only in the legend, so a clerk following the steps would skip it. Change 2: without a log row there is no evidence the check happened. Both reviews were repeated on v2 and the stated outcomes were observed (Pass at design-review level).</td></tr>
+</table>
+
+<h3>Client recommendation · B-R1 / B-R4</h3>
+<table>
+<tr><th>Ready for transition planning, needs revision, or further review?</th><td><b>Ready for transition planning, with one condition</b> (below).</td></tr>
+<tr><th>Explain using your results.</th><td>All four required reviews pass at design-review level on v2. The two gaps found (K-01 missing from Step 2, K-03 with no log record) were fixed and re-checked. E01 cannot reach a runner before correction and keeps its ID and history after it. Contact details do not travel with the runner on paper.</td></tr>
+<tr><th>Remaining risk or unrun operational check / owner / next action:</th><td>Unrun: AT-04 action 3, whether the shared spreadsheet can limit the contact column to desk staff. Owner: Iona Venn / service team. Next action: check sharing settings on a copy of the register and save a screenshot before any trial. Also not runnable yet: AT-06 test restore (service team) and whether staff keep up K-01 and K-03 on busy days (live trial).</td></tr>
+<tr><th>What this review cannot prove:</th><td>It shows that routes and controls are documented. It cannot prove live spreadsheet permissions, that a backup restores, that staff follow the steps under load, or any service-time or error-rate improvement (no baseline was supplied).</td></tr>
+<tr><th>Evidence links and package file index:</th><td>
+<code>Week09/Artifact/Le_Matthew_CIT140_Week09_Design.drawio</code> and <code>.pdf</code> (baseline, commit 64a9316)<br>
+<code>Week10-11/Artifact/Le_Matthew_CIT140_Design_Review.html</code> (this editable packet)<br>
+<code>Week10-11/Artifact/Le_Matthew_CIT140_Design_Review.pdf</code> (client PDF)<br>
+<code>Week10-11/Artifact/Le_Matthew_CIT140_Week10_Design.drawio</code> and <code>.pdf</code> (marked design, v2)<br>
+<code>Week10-11/Receipt/Week10-11_Mission_Receipt.pdf</code><br>
+Working notes: <code>Week10-11/notes/</code> (risk-cards.md, tests.md, reviews.md)
+</td></tr>
+</table>
+
+</main>
+</body>
+</html>
